@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comanda</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0d6efd">
+</head>
+<body>
+
+<div class="container">
+    <h1>Divisão da Conta</h1>
+
+    <h2>Participantes</h2>
+    <div id="participantesList"></div>
+    <button id="btnAddParticipante">Adicionar Participante</button>
+
+    <template id="templateParticipante">
+        <div class="participante">
+            <span class="participante-nome"></span>
+            <button onclick="removerParticipante(this)">X</button>
+        </div>
+    </template>
+
+    <h2>Valor Total da Conta</h2>
+    <input type="number" id="valorTotal" placeholder="Digite o valor total" step="0.01">
+
+    <br><br>
+    <button id="btnCalcular">Calcular Divisão</button>
+
+    <h2>Resultado</h2>
+    <div id="resultado"></div>
+</div>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker
+      .register("sw.js")
+      .then(reg => console.log("Service Worker registrado:", reg))
+      .catch(err => console.error("Erro ao registrar SW:", err));
+  });
+}
+</script>
+
+<script src="solucao.js"></script>
+</body>
+</html>
